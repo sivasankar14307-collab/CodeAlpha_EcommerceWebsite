@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Order #{{ order.id }} - MyShop{% endblock %}
+
+{% block content %}
+    <a href="{{ url_for('orders') }}">&larr; Back to my orders</a>
+
+    <h1>Order #{{ order.id }}</h1>
+    <p>Status: <strong>{{ order.status }}</strong></p>
+    <p>Placed: {{ order.created_at.strftime('%d %b %Y, %I:%M %p') if order.created_at else '-' }}</p>
+
+    <table class="cart-table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price (at order time)</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in order.items %}
+                <tr>
+                    <td>{{ item.product.name if item.product else 'Product removed' }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>₹{{ '%.2f'|format(item.price) }}</td>
+                    <td>₹{{ '%.2f'|format(item.price * item.quantity) }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h3>Total: ₹{{ '%.2f'|format(order.total) }}</h3>
+{% endblock %}

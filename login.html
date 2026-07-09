@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Login - MyShop{% endblock %}
+
+{% block content %}
+    <h1>Login</h1>
+    <form method="post" class="auth-form">
+        <p><input type="text" name="username" placeholder="Username" required></p>
+        <p><input type="password" name="password" placeholder="Password" required></p>
+        <button type="submit">Login</button>
+    </form>
+    <p>New here? <a href="{{ url_for('register') }}">Create an account</a>.</p>
+{% endblock %}
